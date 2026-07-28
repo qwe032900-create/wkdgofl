@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>솔이집 - 부산 양정동 실시간 날씨</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a2e">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="background-overlay"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header / Logo -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-house-chimney-window logo-icon"></i>
+                <span class="logo-text">솔이집 <span>날씨</span></span>
+            </div>
+            <div class="location-badge">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>부산광역시 부산진구 양정동</span>
+            </div>
+        </header>
+
+        <!-- Weather Main Dashboard -->
+        <section class="weather-dashboard">
+            <div class="glass-card main-card">
+                <div class="card-header">
+                    <div class="time-container">
+                        <span id="current-date">0000년 00월 00일</span>
+                        <span id="current-time">00:00:00</span>
+                    </div>
+                    <button id="refresh-btn" class="refresh-button" title="날씨 새로고침">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                </div>
+
+                <div class="weather-primary">
+                    <div class="weather-icon-wrapper">
+                        <i id="weather-icon" class="fa-solid fa-cloud-sun weather-main-icon"></i>
+                    </div>
+                    <div class="temp-wrapper">
+                        <span id="current-temp" class="temp-value">--</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="weather-status-wrapper">
+                        <span id="weather-desc" class="weather-desc">데이터를 불러오는 중...</span>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                        <div class="detail-info">
+                            <span class="detail-label">체감 온도</span>
+                            <span id="apparent-temp" class="detail-value">--°C</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="detail-info">
+                            <span class="detail-label">습도</span>
+                            <span id="humidity" class="detail-value">--%</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fa-solid fa-wind"></i></div>
+                        <div class="detail-info">
+                            <span class="detail-label">풍속</span>
+                            <span id="wind-speed" class="detail-value">-- m/s</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+                        <div class="detail-info">
+                            <span class="detail-label">강수량</span>
+                            <span id="precipitation" class="detail-value">-- mm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 솔이집. All rights reserved. 부산 양정동 실시간 기상 관측망</p>
+        </footer>
+    </main>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
